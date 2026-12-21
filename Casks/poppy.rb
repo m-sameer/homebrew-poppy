@@ -1,24 +1,25 @@
 cask "poppy" do
-  version "0.1.0"
-  sha256 "4a7abe70061e285ee9f90a4595d975fa01c506718835a4f269037b6c7f25e1b8"
+  version "0.2.0"
+  sha256 "a4a5b19cab6a23a6c5f63ba1a1dfa9237e2a0343ec6f4b445b56342a7ef2eab5"
 
-  url "https://github.com/m-sameer/poppy/releases/download/v#{version}/Poppy-macos-universal.zip"
+  url "https://github.com/m-sameer/poppy/releases/download/v#{version}/poppy-#{version}-macos-arm64.zip"
   name "Poppy"
-  desc "Offline-first morphological popup dictionary (DE, EN, AR, FA, UR)"
+  desc "Offline-first morphological popup dictionary (12 languages)"
   homepage "https://github.com/m-sameer/poppy"
 
-  depends_on macos: ">= :ventura"
+  depends_on arch: :arm64
+  depends_on macos: :ventura
 
   app "Poppy.app"
 
   caveats <<~EOS
-    Poppy is currently distributed unsigned. On first launch, if macOS Gatekeeper
-    blocks the app, run:
+    Poppy ships with an ad-hoc signature (no Developer ID certificate). If macOS
+    Gatekeeper blocks the app on first launch, run:
       xattr -cr /Applications/Poppy.app
 
-    Download offline language packs (*.poppypack.zip) from:
+    All 12 offline language packs are bundled with the app. To point Poppy at a
+    custom packs directory (e.g. to refresh packs), use the packs panel in
+    Poppy's settings. Official packs are published at:
       https://github.com/m-sameer/poppy/releases/tag/v#{version}
-    and unzip them into:
-      ~/Library/Application Support/Poppy/packs/
   EOS
 end

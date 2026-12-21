@@ -1,8 +1,8 @@
 class PoppyCli < Formula
-  desc "Headless CLI for Poppy offline morphological analysis (DE, EN, AR, FA, UR)"
+  desc "Headless CLI for offline morphological analysis (12 languages)"
   homepage "https://github.com/m-sameer/poppy"
-  url "https://github.com/m-sameer/poppy/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "a9f775237daf763bb790e29e99bcca008920b5f24c919dcbf1cbc7f069a537fd"
+  url "https://github.com/m-sameer/poppy/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "187b5d45c3dbee74db4dd5fe4d8fe3815d7ff8efcf08f1af26ddd8fc07a1c1ae"
   license any_of: ["MIT", "Apache-2.0"]
 
   depends_on "rust" => :build
